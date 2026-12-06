@@ -64,11 +64,31 @@
   .drop h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin-bottom:6px;color:var(--ink)}
   .drop p{font-size:.92rem;color:var(--ink2)}
   .drop .link{color:var(--coral);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-  .file-chip{display:inline-flex;align-items:center;gap:10px;background:var(--card-solid);border:1px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:var(--shadow-sm)}
-  .file-chip .badge-ok{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#0c1512;display:grid;place-items:center;flex-shrink:0;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
   @keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
-  .file-chip b{font-size:.9rem;font-weight:600;color:var(--ink)}
-  .file-chip span{font-size:.8rem;color:var(--ink3);font-family:var(--mono)}
+  /* dropzone once reports are queued */
+  .drop.compact{padding:16px 20px;display:flex;align-items:center;gap:16px;text-align:left}
+  .drop.compact .ic{width:44px;height:44px;margin:0;border-radius:13px;flex-shrink:0;animation:none}
+  .drop.compact h3{font-size:1.05rem;margin-bottom:2px}
+  .drop.compact p{font-size:.86rem}
+
+  /* queued reports (up to 20) */
+  .files{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:326px;overflow-y:auto}
+  .frow{display:flex;align-items:center;gap:12px;background:var(--card-solid);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 14px}
+  .fbadge{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#0c1512;display:grid;place-items:center;flex-shrink:0}
+  .frow.ok .fbadge{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+  .frow.reading .fbadge{background:rgba(255,255,255,.1);color:var(--ink2)}
+  .frow.bad,.frow.dup{border-color:rgba(255,111,119,.32);background:rgba(255,111,119,.08)}
+  .frow.bad .fbadge,.frow.dup .fbadge{background:var(--rose);color:#2a0d10}
+  .fmeta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .fmeta b{font-size:.9rem;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmeta span{font-size:.78rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmeta i{font-style:normal;font-family:var(--mono);color:var(--teal)}
+  .frow.bad .fmeta span,.frow.dup .fmeta span{color:#FF9DA3}
+  .fsize{font-size:.78rem;color:var(--ink3);font-family:var(--mono);flex-shrink:0}
+  .fx{width:30px;height:30px;border-radius:9px;border:none;background:transparent;color:var(--ink3);cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:.15s}
+  .fx:hover{background:rgba(255,255,255,.09);color:var(--ink)}
+  .fx:focus-visible,.sort select:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+  @media(max-width:520px){.fsize{display:none}.drop.compact{padding:14px 16px;gap:12px}}
 
   .run-row{margin-top:16px;display:flex;justify-content:center}
   .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;font-family:var(--sans);font-weight:600;font-size:.98rem;letter-spacing:.01em;padding:15px 30px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--coral),var(--coral2));box-shadow:0 14px 32px -10px rgba(255,111,82,.55);transition:transform .15s,box-shadow .2s}
@@ -135,13 +155,24 @@
   .banner .vr{width:1px;align-self:stretch;background:var(--line)}
   @media(max-width:620px){.banner .vr{display:none}}
 
-  .tbl-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  /* which Zooms went into a merged report */
+  .zooms{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-6px 0 22px;opacity:0;animation:fadeUp .6s .38s cubic-bezier(.2,.7,.3,1) forwards}
+  .zooms .zl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:600;margin-right:4px}
+  .zchip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:100px;padding:6px 12px;backdrop-filter:blur(8px)}
+  .zchip .mono{color:var(--ink)}
+  .zchip b{font-size:.78rem;font-weight:600;color:var(--teal)}
+
+  .tbl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:10px}
+  .tbl-head .th-l{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
   .tbl-head h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--ink)}
   .tbl-head .meta{font-size:.78rem;color:var(--ink3);font-family:var(--mono)}
+  .sort{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;color:var(--ink2)}
+  .sort select{appearance:none;-webkit-appearance:none;color-scheme:dark;font-family:var(--sans);font-size:.84rem;font-weight:600;color:var(--ink);background:var(--card-solid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A6A399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line);border-radius:10px;padding:8px 32px 8px 12px;cursor:pointer;transition:border-color .15s}
+  .sort select:hover{border-color:rgba(255,255,255,.2)}
   .tbl-card{background:var(--card-solid);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);opacity:0;animation:fadeUp .6s .42s cubic-bezier(.2,.7,.3,1) forwards}
   .tbl-scroll{max-height:380px;overflow-y:auto}
-  .tbl-scroll::-webkit-scrollbar{width:10px}
-  .tbl-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px;border:2px solid var(--card-solid)}
+  .tbl-scroll::-webkit-scrollbar,.files::-webkit-scrollbar{width:10px;height:10px}
+  .tbl-scroll::-webkit-scrollbar-thumb,.files::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px;border:2px solid var(--card-solid)}
   table{width:100%;border-collapse:collapse}
   thead th{position:sticky;top:0;background:rgba(33,36,46,.94);backdrop-filter:blur(6px);text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);font-weight:600;padding:13px 18px;border-bottom:1px solid var(--line)}
   tbody td{padding:12px 18px;border-bottom:1px solid var(--line2);font-size:.86rem;color:var(--ink)}
@@ -151,6 +182,13 @@
   .pill{display:inline-flex;align-items:center;gap:5px;background:rgba(39,207,175,.16);color:var(--teal);font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:100px}
   .pill .pd{width:5px;height:5px;border-radius:50%;background:var(--teal)}
   .mono{font-family:var(--mono);font-size:.83rem}
+  .nb{white-space:nowrap}
+  /* merged report: a 7th column (Zoom) has to fit without pushing off the card */
+  table.z7 thead th,table.z7 tbody td{padding-left:11px;padding-right:11px}
+  table.z7 th:first-child,table.z7 td:first-child{padding-left:18px}
+  table.z7 th:last-child,table.z7 td:last-child{padding-right:18px}
+  table.z7 td.em{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  table.z7 td.zc{white-space:nowrap}
   td.t-good{color:var(--teal)} td.t-warn{color:var(--amber)} td.t-mut{color:var(--ink3)}
   .time-hi{color:var(--coral);font-weight:600} .time-rg{color:var(--ink2)}
   .legend{display:flex;gap:18px;justify-content:flex-end;font-size:.74rem;color:var(--ink2);margin-top:10px}
@@ -163,7 +201,8 @@
 
   @media(prefers-reduced-motion:reduce){
     .blob,.ring,.ring-core,.drop .ic{animation:none!important}
-    .fade,.stat,.banner,.tbl-card{animation:none!important;opacity:1!important;transform:none!important}
+    .fade,.stat,.banner,.zooms,.tbl-card{animation:none!important;opacity:1!important;transform:none!important}
+    .frow .fbadge{animation:none!important}
     .btn::after{display:none}
   }
 </style>
@@ -177,7 +216,7 @@
     <header class="hero">
       <div class="eyebrow fade d1"><span class="dot"></span>Zoom Webinar Toolkit</div>
       <h1 class="fade d2">Beautiful, <em>accurate</em> attendee data — in one click.</h1>
-      <p class="lede fade d3">Drop your Zoom export and get back a deduplicated, phone-cleaned CSV with true watch time. Everything runs right here in your browser.</p>
+      <p class="lede fade d3">Drop one Zoom export — or up to 20 at once — and get back a single deduplicated, phone-cleaned CSV with true watch time. Everything runs right here in your browser.</p>
     </header>
 
     <!-- IDLE -->
@@ -188,13 +227,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
           </div>
           <div id="dropContent">
-            <h3>Drop your attendee report</h3>
-            <p><span class="link">browse files</span> or drag the Zoom <b>.csv</b> here</p>
+            <h3>Drop your attendee reports</h3>
+            <p><span class="link">browse files</span> or drag up to 20 Zoom <b>.csv</b> exports here</p>
           </div>
         </div>
+        <ul class="files hidden" id="fileList" aria-label="Reports to clean"></ul>
         <div class="run-row hidden" id="runRow">
           <button class="btn" id="runBtn">
-            <span>Clean my report</span>
+            <span id="runLabel">Clean my report</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </button>
         </div>
@@ -216,7 +256,7 @@
         </div>
         <div class="feat">
           <div class="fi c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h6l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13 3.5V8h4"/><path d="M9 13l1.5 1.5L9 16M13 16h2"/></svg></div>
-          <h4>One-click export</h4><p>Six clean columns — Attended, Phone, Email, Time in session, First Join, Last Leave — original order kept.</p>
+          <h4>One merged export</h4><p>Six clean columns per attendee. Merge up to 20 reports and a Zoom column shows which webinar each row came from.</p>
         </div>
       </div>
     </section>
@@ -254,15 +294,19 @@
 
       <div class="stats" id="statsGrid"></div>
       <div class="banner" id="banner"></div>
+      <div class="zooms hidden" id="zoomStrip"></div>
 
       <div class="tbl-head">
-        <h3>Cleaned preview</h3>
-        <div class="meta" id="tblMeta"></div>
+        <div class="th-l">
+          <h3>Cleaned preview</h3>
+          <div class="meta" id="tblMeta"></div>
+        </div>
+        <label class="sort"><span>Sort by</span><select id="sortSel"></select></label>
       </div>
       <div class="tbl-card">
         <div class="tbl-scroll">
           <table>
-            <thead><tr><th>Attended</th><th>Phone Number</th><th>Email</th><th>Time (min)</th><th>First Join</th><th>Last Leave</th></tr></thead>
+            <thead><tr id="tblHeadRow"><th>Attended</th><th>Phone Number</th><th>Email</th><th>Time (min)</th><th>First Join</th><th>Last Leave</th></tr></thead>
             <tbody id="tblBody"></tbody>
           </table>
         </div>
@@ -316,63 +360,194 @@ function process(rows){
   stats.finalCount=cleaned.length; /* no sorting — original report order kept */
   return {cleaned:cleaned,stats:stats};
 }
-function toCSV(rows){var h="Attended,Phone Number,Email,Time in Session (Minutes),First Join Time,Last Leave Time";var b=rows.map(function(r){return r.attended+","+r.phone+","+r.email+","+r.time+","+r.firstJoin+","+r.lastLeave;});return [h].concat(b).join("\n");}
+function toCSV(rows,withZoom){var h="Attended,Phone Number,Email,Time in Session (Minutes),First Join Time,Last Leave Time"+(withZoom?",Zoom":"");var b=rows.map(function(r){return r.attended+","+r.phone+","+r.email+","+r.time+","+r.firstJoin+","+r.lastLeave+(withZoom?","+r.zoom:"");});return [h].concat(b).join("\n");}
+
+/* ============ MULTI-REPORT MERGE ============ */
+var MAX_FILES=20;
+
+/* The Zoom ID is read from the report itself: the summary block at the top of every
+   Zoom export ("Topic,Webinar ID,Actual Start Time,…" and the row beneath it). */
+function zoomIdFrom(v){var d=String(v||"").replace(/[\s-]/g,"");return /^\d{9,11}$/.test(d)?d:"";}
+function parseZoomMeta(raw){
+  var lines=raw.split(/\r?\n/),meta={id:"",topic:"",start:""};
+  for(var i=0;i<lines.length&&i<40;i++){
+    var line=lines[i].trim();
+    if(!line)continue;
+    if(/^(Host|Panelist|Attendee) Details/.test(line))break;
+    var head=parseCSVLine(line).map(function(h){return h.trim().toLowerCase();});
+    var k=head.indexOf("webinar id");if(k<0)k=head.indexOf("meeting id");
+    if(k<0)continue;
+    var j=i+1;while(j<lines.length&&!lines[j].trim())j++;
+    var vals=parseCSVLine(lines[j]||"");
+    meta.id=zoomIdFrom(vals[k]);
+    for(var v=0;!meta.id&&v<vals.length;v++)meta.id=zoomIdFrom(vals[v]);
+    var t=head.indexOf("topic");if(t>=0)meta.topic=(vals[t]||"").trim();
+    var s=head.indexOf("actual start time");if(s>=0)meta.start=(vals[s]||"").trim();
+    break;
+  }
+  return meta;
+}
+
+/* Zoom-by-Zoom order: numeric Zoom ID first, then the order the reports were added */
+function zoomKey(z){return /^\d+$/.test(z)?("00000000000000000000"+z).slice(-20):"~"+z;}
+
+/* Every report is cleaned on its own with process() — exactly as a single upload would be —
+   and the cleaned rows are then stacked into one list, each row tagged with its Zoom ID. */
+function buildResult(items){
+  var reports=items.map(function(it,i){return {it:it,i:i,k:zoomKey(it.zoom)};})
+    .sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:a.i-b.i;})
+    .map(function(o){return o.it;});
+  var rows=[],per=[],seq=0;
+  var tot={totalRaw:0,noRemoved:0,merged:0,phoneMerges:0,inflationFixed:0,finalCount:0,maxTime:0};
+  reports.forEach(function(it){
+    var r=process(it.rows),s=r.stats;
+    r.cleaned.forEach(function(row){row.zoom=it.zoom;row.seq=seq++;row.fj=parseTS(row.firstJoin)||0;rows.push(row);});
+    tot.totalRaw+=s.totalRaw;tot.noRemoved+=s.noRemoved;tot.merged+=s.merged;tot.phoneMerges+=s.phoneMerges;
+    tot.inflationFixed+=s.inflationFixed;tot.finalCount+=s.finalCount;tot.maxTime=Math.max(tot.maxTime,s.maxTime);
+    per.push({zoom:it.zoom,topic:it.topic,name:it.name,count:s.finalCount});
+  });
+  return {rows:rows,stats:tot,per:per,count:reports.length,multi:reports.length>1,name:reports[0].name};
+}
+function sortRows(rows,mode){
+  var out=rows.slice();
+  if(mode==="time")out.sort(function(a,b){return b.time-a.time||a.seq-b.seq;});
+  else if(mode==="join")out.sort(function(a,b){return a.fj-b.fj||a.seq-b.seq;});
+  return out; /* "report": Zoom by Zoom, each in its original report order */
+}
 
 /* ============ UI ============ */
 var PROC=["Reading your report…","Removing the no-shows…","Matching identities…","Calculating real watch time…","Tidying phone numbers…","Packaging your CSV…"];
+var PROC_MULTI=["Reading your reports…","Removing the no-shows…","Matching identities…","Calculating real watch time…","Tidying phone numbers…","Merging and sorting your Zooms…"];
+var DROP_IDLE='<h3>Drop your attendee reports</h3><p><span class="link">browse files</span> or drag up to '+MAX_FILES+' Zoom <b>.csv</b> exports here</p>';
+var ICON_OK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var ICON_BAD='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6.5v7M12 17.4v.01"/></svg>';
+var ICON_WAIT='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>';
+var ICON_X='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var state={file:null,result:null};
+var state={files:[],result:null,sort:"report"};
+var fileKey=0;
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmtSize(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":(n/1024).toFixed(1)+" KB";}
+function okFiles(){return state.files.filter(function(x){return x.status==="ok";});}
+function isReading(){return state.files.some(function(x){return x.status==="reading";});}
 
 var fileInput=document.createElement("input");
-fileInput.type="file";fileInput.accept=".csv";fileInput.style.display="none";
+fileInput.type="file";fileInput.accept=".csv";fileInput.multiple=true;fileInput.style.display="none";
 document.body.appendChild(fileInput);
 
 function showError(m){$("error").innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg> '+esc(m);$("error").classList.remove("hidden");}
 function clearError(){$("error").classList.add("hidden");}
 
-function handleFile(f){
-  if(!f)return;
-  if(!/\.csv$/i.test(f.name)){showError("That doesn't look like a .csv — please upload your Zoom attendee report.");return;}
-  state.file=f;state.result=null;clearError();
-  $("dropContent").innerHTML='<div class="file-chip"><span class="badge-ok"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>'+esc(f.name)+'</b> &nbsp;<span>'+(f.size/1024).toFixed(1)+' KB</span></span></div>';
-  $("runRow").classList.remove("hidden");
+/* queue reports — up to MAX_FILES, each read and checked as soon as it is added */
+function addFiles(list){
+  var picked=Array.prototype.slice.call(list||[]);
+  if(!picked.length)return;
+  clearError();
+  var notCsv=0,over=0;
+  picked.forEach(function(f){
+    if(!/\.csv$/i.test(f.name)){notCsv++;return;}
+    if(state.files.some(function(x){return x.name===f.name&&x.size===f.size&&x.file.lastModified===f.lastModified;}))return; /* already in the list */
+    if(state.files.length>=MAX_FILES){over++;return;}
+    var item={key:++fileKey,file:f,name:f.name,size:f.size,status:"reading",zoom:"",topic:"",sig:"",rows:null,note:""};
+    state.files.push(item);
+    readReport(item);
+  });
+  var msg=[];
+  if(notCsv)msg.push(picked.length===1?"That doesn't look like a .csv — please upload your Zoom attendee report.":notCsv+(notCsv===1?" file isn't a .csv and was":" files aren't .csv and were")+" left out.");
+  if(over)msg.push("You can merge up to "+MAX_FILES+" reports at a time — "+over+" extra "+(over===1?"file was":"files were")+" left out.");
+  if(msg.length)showError(msg.join(" "));
+  renderFiles();
 }
 
-function run(){
-  if(!state.file)return;
-  clearError();
-  $("idleView").classList.add("hidden");
-  $("procView").classList.remove("hidden");
-  $("procBar").style.width="0%";
-  var pips=$("procPips").children;
-  for(var p=0;p<pips.length;p++)pips[p].classList.remove("on");
+function readReport(item){
   var reader=new FileReader();
   reader.onload=function(e){
     try{
-      var rows=parseZoomCSV(e.target.result);
-      var res=process(rows);res.csv=toCSV(res.cleaned);
+      var raw=String(e.target.result||"").replace(/^﻿/,"");
+      var rows=parseZoomCSV(raw);
+      if(!rows.length){item.status="bad";item.note="No attendee rows found — is this a Zoom attendee report? Skipped.";}
+      else{
+        var meta=parseZoomMeta(raw);
+        /* ID from inside the file; the file name is only a fallback if the summary block is missing */
+        var zoom=meta.id||(item.name.match(/\d{9,11}/)||[])[0]||item.name.replace(/\.csv$/i,"");
+        item.zoom=zoom.replace(/[",\r\n]+/g," ").trim();
+        item.topic=meta.topic;item.rows=rows;
+        item.sig=item.zoom+"|"+meta.start+"|"+rows.length;
+        item.status="ok";
+      }
+    }catch(err){item.status="bad";item.note="Couldn't read this file. Skipped.";}
+    markDuplicates();renderFiles();
+  };
+  reader.onerror=function(){item.status="bad";item.note="Couldn't read this file. Skipped.";renderFiles();};
+  reader.readAsText(item.file);
+}
+
+/* the same report downloaded twice (e.g. "report (1).csv") must not double-count attendees */
+function markDuplicates(){
+  var seen={};
+  state.files.forEach(function(it){
+    if(!it.rows)return;
+    if(seen[it.sig]){it.status="dup";it.note="Same report as "+seen[it.sig]+" — skipped";}
+    else{seen[it.sig]=it.name;it.status="ok";it.note="";}
+  });
+}
+
+function renderFiles(){
+  var n=state.files.length,ok=okFiles().length,busy=isReading();
+  $("dropzone").classList.toggle("compact",n>0);
+  $("dropContent").innerHTML=!n?DROP_IDLE:
+    n>=MAX_FILES?'<h3>'+MAX_FILES+' of '+MAX_FILES+' reports added</h3><p>That\'s the limit for one merge — remove one to add another.</p>':
+    '<h3>Add more reports</h3><p><span class="link">browse files</span> or drag more Zoom <b>.csv</b> exports here · '+n+' of '+MAX_FILES+' added</p>';
+  $("fileList").classList.toggle("hidden",!n);
+  $("fileList").innerHTML=state.files.map(function(it){
+    var sub=it.status==="reading"?"Reading…":
+      it.status==="ok"?'<i>Zoom '+esc(it.zoom)+'</i>'+(it.topic?' · '+esc(it.topic):''):esc(it.note);
+    return '<li class="frow '+it.status+'">'+
+      '<span class="fbadge">'+(it.status==="ok"?ICON_OK:it.status==="reading"?ICON_WAIT:ICON_BAD)+'</span>'+
+      '<span class="fmeta"><b>'+esc(it.name)+'</b><span>'+sub+'</span></span>'+
+      '<span class="fsize">'+fmtSize(it.size)+'</span>'+
+      '<button type="button" class="fx" data-key="'+it.key+'" aria-label="Remove '+esc(it.name)+'">'+ICON_X+'</button></li>';
+  }).join("");
+  $("runRow").classList.toggle("hidden",!ok&&!busy);
+  $("runBtn").disabled=busy||!ok;
+  $("runLabel").textContent=busy?"Reading reports…":ok>1?"Clean & merge "+ok+" reports":"Clean my report";
+}
+
+function run(){
+  var items=okFiles();
+  if(!items.length||isReading())return;
+  clearError();
+  state.result=null;
+  $("idleView").classList.add("hidden");
+  $("procView").classList.remove("hidden");
+  $("procBar").style.width="0%";
+  $("procStatus").textContent=(items.length>1?PROC_MULTI:PROC)[0];
+  var pips=$("procPips").children;
+  for(var p=0;p<pips.length;p++)pips[p].classList.remove("on");
+  /* give the processing view a frame to paint before the number-crunching starts */
+  setTimeout(function(){
+    try{
+      var res=buildResult(items);
       state.result=res;
       playProcessing(res);
     }catch(err){fail("Something went wrong: "+err.message);}
-  };
-  reader.onerror=function(){fail("Couldn't read that file. Try again?");};
-  reader.readAsText(state.file);
+  },30);
 }
 function fail(msg){$("procView").classList.add("hidden");$("idleView").classList.remove("hidden");showError(msg);}
 
 function playProcessing(res){
+  var steps=res.multi?PROC_MULTI:PROC;
   var pips=$("procPips").children;
   var i=0, step=reduced?60:300;
-  $("procStatus").textContent=PROC[0];
+  $("procStatus").textContent=steps[0];
   pips[0].classList.add("on");
   $("procBar").style.width=(100/6)+"%";
   var iv=setInterval(function(){
     i++;
-    if(i<PROC.length){
+    if(i<steps.length){
       $("procStatus").style.opacity=0;
-      setTimeout(function(){$("procStatus").textContent=PROC[i];$("procStatus").style.opacity=1;},120);
+      setTimeout(function(){$("procStatus").textContent=steps[i];$("procStatus").style.opacity=1;},120);
       pips[i].classList.add("on");
       $("procBar").style.width=((i+1)*100/6)+"%";
     }else{
@@ -388,7 +563,7 @@ function reveal(res){
   var st=res.stats;
   $("procView").classList.add("hidden");
   $("doneView").classList.remove("hidden");
-  $("doneFile").textContent=state.file.name;
+  $("doneFile").textContent=res.multi?res.count+" reports merged":res.name;
   $("doneSub").textContent=st.finalCount.toLocaleString()+" attendees · ready to download";
 
   /* stat cards */
@@ -414,22 +589,48 @@ function reveal(res){
     '<div class="vr"></div>'+
     '<div class="seg"><b data-target="'+st.maxTime+'">0</b><span>minutes is the new max watch time</span></div>';
 
-  /* table */
-  $("tblMeta").textContent="First 50 of "+res.cleaned.length.toLocaleString()+" rows";
-  $("tblBody").innerHTML=res.cleaned.slice(0,50).map(function(r){
+  /* merged only: which Zooms went in, and how many attendees each contributed */
+  $("zoomStrip").classList.toggle("hidden",!res.multi);
+  $("zoomStrip").innerHTML=!res.multi?"":'<span class="zl">Zooms merged</span>'+res.per.map(function(p){
+    return '<span class="zchip" title="'+esc(p.topic||p.name)+'"><span class="mono">'+esc(p.zoom)+'</span><b>'+p.count.toLocaleString()+'</b></span>';
+  }).join("");
+
+  /* sort — applies to the preview and to the downloaded CSV */
+  state.sort="report";
+  $("sortSel").innerHTML=
+    '<option value="report">'+(res.multi?"Zoom, then report order":"Original report order")+'</option>'+
+    '<option value="time">Time in session · high to low</option>'+
+    '<option value="join">First join · earliest first</option>';
+  $("sortSel").value="report";
+
+  renderTable();
+  countAll();
+  confetti();
+  $("doneView").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderTable(){
+  var res=state.result;if(!res)return;
+  var rows=sortRows(res.rows,state.sort);
+  $("tblHeadRow").innerHTML='<th>Attended</th><th>Phone Number</th><th>Email</th><th>Time (min)</th><th>First Join</th><th>Last Leave</th>'+(res.multi?'<th>Zoom</th>':'');
+  $("tblMeta").textContent="First "+Math.min(50,rows.length)+" of "+rows.length.toLocaleString()+" rows · CSV downloads in this order";
+  $("tblBody").innerHTML=rows.slice(0,50).map(function(r){
     var phone=r.phone?'<span class="mono '+(r.phone.length===10?"t-good":"t-warn")+'">'+r.phone+'</span>':'<span class="t-mut">—</span>';
     var tcls=r.time>120?"time-hi":"time-rg";
     return '<tr><td><span class="pill"><span class="pd"></span>'+r.attended+'</span></td>'+
       '<td>'+phone+'</td>'+
-      '<td>'+esc(r.email)+'</td>'+
+      '<td class="em" title="'+esc(r.email)+'">'+esc(r.email)+'</td>'+
       '<td class="mono '+tcls+'">'+r.time+'</td>'+
-      '<td class="mono t-mut">'+esc(r.firstJoin)+'</td>'+
-      '<td class="mono t-mut">'+esc(r.lastLeave)+'</td></tr>';
+      '<td class="mono t-mut">'+stamp(r.firstJoin)+'</td>'+
+      '<td class="mono t-mut">'+stamp(r.lastLeave)+'</td>'+
+      (res.multi?'<td class="mono zc">'+esc(r.zoom)+'</td>':'')+'</tr>';
   }).join("");
-
-  countAll();
-  confetti();
-  $("doneView").scrollIntoView({behavior:"smooth",block:"start"});
+  $("tblBody").parentNode.className=res.multi?"z7":"";
+}
+/* date and time stay whole, so a timestamp wraps to two tidy lines at most */
+function stamp(s){
+  var k=s.indexOf(" ");
+  return k<0?esc(s):'<span class="nb">'+esc(s.slice(0,k))+'</span> <span class="nb">'+esc(s.slice(k+1))+'</span>';
 }
 
 function countAll(){
@@ -463,13 +664,12 @@ function confetti(){
 }
 
 function reset(){
-  state.file=null;state.result=null;
+  state.files=[];state.result=null;state.sort="report";
   $("doneView").classList.add("hidden");
   $("procView").classList.add("hidden");
   $("idleView").classList.remove("hidden");
-  $("runRow").classList.add("hidden");
   $("procTitle").textContent="Working some magic…";
-  $("dropContent").innerHTML='<h3>Drop your attendee report</h3><p><span class="link">browse files</span> or drag the Zoom <b>.csv</b> here</p>';
+  renderFiles();
   clearError();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -481,16 +681,27 @@ document.head.appendChild(kf);
 
 /* events */
 $("dropzone").addEventListener("click",function(){fileInput.click();});
-fileInput.addEventListener("change",function(e){handleFile(e.target.files[0]);});
+fileInput.addEventListener("change",function(e){addFiles(e.target.files);fileInput.value="";});
 $("dropzone").addEventListener("dragover",function(e){e.preventDefault();$("dropzone").classList.add("drag");});
 $("dropzone").addEventListener("dragleave",function(){$("dropzone").classList.remove("drag");});
-$("dropzone").addEventListener("drop",function(e){e.preventDefault();$("dropzone").classList.remove("drag");handleFile(e.dataTransfer.files[0]);});
+$("dropzone").addEventListener("drop",function(e){e.preventDefault();$("dropzone").classList.remove("drag");addFiles(e.dataTransfer.files);});
+$("fileList").addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest(".fx"):null;
+  if(!btn)return;
+  var key=+btn.getAttribute("data-key");
+  state.files=state.files.filter(function(x){return x.key!==key;});
+  markDuplicates();clearError();renderFiles();
+});
 $("runBtn").addEventListener("click",run);
+$("sortSel").addEventListener("change",function(){state.sort=this.value;renderTable();});
 $("dlBtn").addEventListener("click",function(){
-  if(!state.result)return;
-  var blob=new Blob([state.result.csv],{type:"text/csv;charset=utf-8"});
+  var res=state.result;
+  if(!res)return;
+  /* the Zoom column is only written when more than one report was merged */
+  var csv=toCSV(sortRows(res.rows,state.sort),res.multi);
+  var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
   var url=URL.createObjectURL(blob);var a=document.createElement("a");
-  a.href=url;a.download="cleaned_attendees.csv";document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  a.href=url;a.download=res.multi?"merged_attendees.csv":"cleaned_attendees.csv";document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
 });
 $("resetBtn").addEventListener("click",reset);
 </script>
